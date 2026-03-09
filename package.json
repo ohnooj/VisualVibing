@@ -1,0 +1,111 @@
+{
+  "name": "visual-vibing",
+  "displayName": "Visual Vibing",
+  "description": "A starter Visual Studio Code extension for the VisualVibing project.",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onChatParticipant:local-dev.visual-vibing.visualVibing"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "local-dev.visual-vibing.visualVibing",
+        "name": "visualvibing",
+        "fullName": "Visual Vibing",
+        "description": "Explains architecture and data flow with grounded Mermaid diagrams.",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "architecture",
+            "description": "Show the architecture view for a repo feature or area."
+          },
+          {
+            "name": "dataflow",
+            "description": "Show the data flow for a value, payload, or feature."
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Visual Vibing",
+      "properties": {
+        "visualVibing.analysis.maxFiles": {
+          "type": "number",
+          "default": 150,
+          "minimum": 20,
+          "description": "Maximum number of TS/JS workspace files to analyze per request."
+        },
+        "visualVibing.analysis.excludeGlobs": {
+          "type": "array",
+          "default": [
+            "node_modules",
+            "out",
+            "dist",
+            "build",
+            ".git",
+            ".vscode-test"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Directory name fragments to exclude from Visual Vibing analysis."
+        },
+        "visualVibing.diagram.maxNodes": {
+          "type": "number",
+          "default": 12,
+          "minimum": 4,
+          "description": "Maximum number of nodes to render in a Mermaid diagram."
+        },
+        "visualVibing.debug.showEvidence": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to include evidence references in chat responses."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "visualVibing.startChat",
+        "title": "Visual Vibing"
+      },
+      {
+        "command": "visualVibing.reopenLastGraph",
+        "title": "Visual Vibing: Reopen Last Graph"
+      },
+      {
+        "command": "visualVibing.openLogFile",
+        "title": "Visual Vibing: Open Log File"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "pretest": "npm run compile && npm run lint",
+    "test": "node --test ./out/test/**/*.test.js",
+    "test:extension": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.57",
+    "@types/vscode": "^1.109.0",
+    "@typescript-eslint/eslint-plugin": "^8.32.0",
+    "@typescript-eslint/parser": "^8.32.0",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.27.0",
+    "mocha": "^11.2.2",
+    "typescript": "^5.8.3"
+  }
+}
